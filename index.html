@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Front-End | Documentação & Ecossistema</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS (Design System)
+           ========================================================================== */
+        :root {
+            --bg-principal: #070a13;
+            --bg-card: #0f1626;
+            --bg-navbar: rgba(7, 10, 19, 0.85);
+            
+            --neon-blue: #00f0ff;
+            --neon-blue-glow: rgba(0, 240, 255, 0.35);
+            --neon-white: #ffffff;
+            --neon-white-glow: rgba(255, 255, 255, 0.2);
+            
+            --texto-principal: #f1f5f9;
+            --texto-mutado: #94a3b8;
+            --borda-sutil: rgba(255, 255, 255, 0.06);
+            
+            --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-stack: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-stack);
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            /* Impedir problemas de renderização de fontes */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Efeito de Revelação Dinâmica */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVEGAÇÃO RESPONSIVA
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--bg-navbar);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Garante que não quebre em telas muito pequenas */
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--neon-blue);
+            text-shadow: 0 0 12px var(--neon-blue-glow);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2rem);
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--texto-mutado);
+            text-decoration: none;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            font-weight: 500;
+            transition: var(--transicao);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-link:hover, 
+        .nav-link.active {
+            color: var(--neon-white);
+            text-shadow: 0 0 8px var(--neon-white-glow);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+            transition: var(--transicao);
+        }
+
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION (Tipografia Fluida)
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 1.5rem 4rem 1.5rem;
+            background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.04) 0%, transparent 65%);
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 7vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-title span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--texto-mutado);
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .btn-neon {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--neon-blue);
+            text-decoration: none;
+            border: 2px solid var(--neon-blue);
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transicao);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .btn-neon:hover {
+            color: var(--bg-principal);
+            background-color: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 40px rgba(0, 240, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. SEÇÕES E CARDS (Grid Responsivo Avançado)
+           ========================================================================== */
+        .section-container {
+            padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--neon-blue);
+        }
+
+        /* Grid auto-ajustável baseado no espaço disponível */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 12px;
+            padding: 2.25rem 1.75rem;
+            transition: var(--transicao);
+        }
+
+        /* Microinterações e Efeito Glow Intensificado */
+        .tech-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 12px 24px rgba(0, 240, 255, 0.12), 0 0 15px rgba(255, 255, 255, 0.03);
+        }
+
+        .tech-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+
+        .tech-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.85rem;
+            color: var(--neon-white);
+        }
+
+        .tech-card p {
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--neon-blue);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tech-list li {
+            background: rgba(0, 240, 255, 0.04);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           5. SEÇÃO NOVA: METRICAS E PERFORMANCE (Core Web Vitals)
+           ========================================================================== */
+        .perf-section {
+            background-color: #0b101d;
+            border-top: 1px solid var(--borda-sutil);
+            border-bottom: 1px solid var(--borda-sutil);
+        }
+
+        .perf-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .perf-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 1.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .perf-metric {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--neon-blue-glow);
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO FUTURO
+           ========================================================================== */
+        .future-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .future-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .future-info p {
+            color: var(--texto-mutado);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .future-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            background: rgba(0, 240, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            padding: 0.4rem 1.1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--neon-blue);
+            transition: var(--transicao);
+        }
+
+        .tag:hover {
+            background: var(--neon-blue);
+            color: var(--bg-principal);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* ==========================================================================
+           7. FOOTER
+           ========================================================================== */
+        .footer {
+            border-top: 1px solid var(--borda-sutil);
+            padding: 2.5rem 1.5rem;
+            background-color: #04060c;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--texto-mutado);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. MEDIA QUERIES (Ajustes de Grid para Monitores Maiores)
+           ========================================================================== */
+        @media (min-width: 992px) {
+            .future-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="#home" class="logo">Front-End</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link data-nav">Home</a></li>
+                    <li><a href="#techs" class="nav-link data-nav">Tecnologias</a></li>
+                    <li><a href="#performance" class="nav-link data-nav">Performance</a></li>
+                    <li><a href="#future" class="nav-link data-nav">Futuro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home" class="hero">
+            <h1 class="hero-title reveal">Arquitetura de Interfaces de <span>Alta Performance</span></h1>
+            <p class="hero-subtitle reveal">Uma análise profunda sobre a engenharia de software voltada para a camada de cliente. Descubra os pilares que sustentam a web moderna escalável e acessível.</p>
+            <div class="reveal">
+                <a href="#techs" class="btn-neon">Explorar Ecossistema</a>
+            </div>
+        </section>
+
+        <section id="techs" class="section-container">
+            <h2 class="section-title reveal">As Tecnologias <span>Fundamentais</span></h2>
+            
+            <div class="tech-grid">
+                <article class="tech-card reveal">
+                    <span class="tech-icon">🧱</span>
+                    <h3>HTML5 Semântico & Acessibilidade</h3>
+                    <p>O alicerce estrutural da aplicação. A semântica garante inteligibilidade para motores de busca (SEO) e motores de leitura de tela, estabelecendo padrões estritos de acessibilidade (WAI-ARIA) e arquitetura de dados limpa.</p>
+                    <ul class="tech-list">
+                        <li>SEO Nativo</li>
+                        <li>WAI-ARIA</li>
+                        <li>Web Components</li>
+                    </ul>
+                </article>
+
+                <article class="tech-card reveal">
+                    <span class="tech-icon">🎨</span>
+                    <h3>CSS3 Avançado & Custom Properties</h3>
+                    <p>Controle absoluto do design e renderização visual. Implementação de layouts complexos e dinâmicos através de CSS Grid e Flexbox nativos, acoplados a Custom Properties (Variáveis) para controle de estados de tema e animações fluidas aceleradas por hardware.</p>
+                    <ul class="tech-list">
+                        <li>Flexbox / Grid</li>
+                        <li>Design Responsivo</li>
+                        <li>Container Queries</li>
+                    </ul>
+                </article>
+
+                <article class="tech-card reveal">
+                    <span class="tech-icon">⚡</span>
+                    <h3>JavaScript Moderno & Motores V8</h3>
+                    <p>A inteligência e dinâmica comportamental da interface. Manipulação assíncrona orientada a eventos através de promises e async/await. Domínio do ciclo de vida da renderização, manipulação otimizada do DOM e modularização via ES6+ Modules.</p>
+                    <ul class="tech-list">
+                        <li>ES6+ Modules</li>
+                        <li>Async/Await</li>
+                        <li>Event Loop</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="performance" class="perf-section">
+            <div class="section-container">
+                <h2 class="section-title reveal">Otimização & <span>Core Web Vitals</span></h2>
+                <p style="color: var(--texto-mutado); text-align: center; max-width: 700px; margin: -2rem auto 3rem auto;" class="reveal">O desenvolvimento Front-End moderno é medido por métricas de experiência de usuário em tempo real.</p>
+                
+                <div class="perf-display">
+                    <div class="perf-box reveal">
+                        <div class="perf-metric">LCP</div>
+                        <h4 style="margin-bottom: 0.5rem;">Largest Contentful Paint</h4>
+                        <p style="color: var(--texto-mutado); font-size: 0.85rem;">Mede o tempo de carregamento do conteúdo principal. O ideal é abaixo de 2.5s.</p>
+                    </div>
+                    <div class="perf-box reveal">
+                        <div class="perf-metric">INP</div>
+                        <h4 style="margin-bottom: 0.5rem;">Interaction to Next Paint</h4>
+                        <p style="color: var(--texto-mutado); font-size: 0.85rem;">Avalia a latência geral de interatividade da página. O ideal é abaixo de 200ms.</p>
+                    </div>
+                    <div class="perf-box reveal">
+                        <div class="perf-metric">CLS</div>
+                        <h4 style="margin-bottom: 0.5rem;">Cumulative Layout Shift</h4>
+                        <p style="color: var(--texto-mutado); font-size: 0.85rem;">Mede a estabilidade visual da página para evitar saltos inesperados de layout.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future" class="section-container">
+            <div class="future-grid">
+                <div class="reveal">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Engenharia de Geração <span>Futura</span></h2>
+                    <div class="future-info">
+                        <h3>Abstração de Estado e Tipagem</h3>
+                        <p>O desenvolvimento em escala industrial exige o uso de frameworks modernos baseados em arquiteturas de componentes reativos e controle estrito de tipagem estática.</p>
+                        <p>Ferramentas utilitárias e empacotadores de última geração (Vite, Turbopack) agilizam o tempo de compilação, permitindo a entrega de código enxuto, modularizado e otimizado para produção global.</p>
+                    </div>
+                </div>
+
+                <div class="future-info reveal" style="background: rgba(255,255,255,0.01); padding: 2rem; border-radius: 8px; border: 1px dashed rgba(0,240,255,0.2);">
+                    <h4 style="margin-bottom: 1rem; color: var(--neon-white);">Stack Tecnológica de Alta Demanda</h4>
+                    <div class="future-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Next.js</span>
+                        <span class="tag">Vite</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text">&copy; 2026 Front-End Ecosystem. Todos os direitos reservados. Interfaces de Alta Resolução.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- A. ANIMATION REVEAL (INTERSECTION OBSERVER) ---
+            const elementosReveal = document.querySelectorAll('.reveal');
+            
+            const opcoesReveal = {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -40px 0px"
+            };
+
+            const observadorReveal = new IntersectionObserver((entradas, observador) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('visible');
+                        observador.unobserve(entrada.target);
+                    }
+                });
+            }, opcoesReveal);
+
+            elementosReveal.forEach(el => observadorReveal.observe(el));
+
+
+            // --- B. ACTIVE LINK SCROLL MONITOR ---
+            const secoes = document.querySelectorAll('section');
+            const linksNav = document.querySelectorAll('.data-nav');
+
+            const opcoesSecoes = {
+                root: null,
+                threshold: 0.5 // Atualiza quando 50% da seção ocupa a tela
+            };
+
+            const observadorSecoes = new IntersectionObserver((entradas) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        const idAtivo = entrada.target.getAttribute('id');
+                        
+                        linksNav.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${idAtivo}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, opcoesSecoes);
+
+            secoes.forEach(secao => observadorSecoes.observe(secao));
+        });
+    </script>
+</body>
+</html>
